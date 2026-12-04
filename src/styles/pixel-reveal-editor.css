@@ -1,0 +1,194 @@
+/* Pixel Reveal Editor — additions on top of nonogram-editor.css */
+
+/* Mode badge */
+.mode-status-badge.pixelreveal-badge .status-dot.pixelreveal {
+    background: #f59e0b;
+    box-shadow: 0 0 6px rgba(245, 158, 11, 0.7);
+}
+
+/* View mode segmented control */
+.view-mode-pill {
+    margin-left: 10px;
+}
+
+.view-mode-pill .tool-btn {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    width: auto;
+}
+
+/* Shading level list */
+.level-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.level-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border: 1px solid var(--border-color, rgba(128, 128, 128, 0.25));
+    border-radius: 8px;
+    cursor: pointer;
+    background: var(--bg-secondary, transparent);
+    transition: border-color 0.15s, background 0.15s;
+}
+
+.level-row:hover {
+    border-color: var(--accent, #7c3aed);
+}
+
+.level-row.active {
+    border-color: var(--accent, #7c3aed);
+    background: rgba(124, 58, 237, 0.12);
+    box-shadow: 0 0 0 1px var(--accent, #7c3aed) inset;
+}
+
+.level-num {
+    width: 18px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 12px;
+    color: var(--text-muted, #888);
+    flex-shrink: 0;
+}
+
+.level-symbol-preview {
+    width: 28px;
+    height: 28px;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.level-empty-label {
+    flex: 1;
+    font-size: 11px;
+    color: var(--text-muted, #888);
+}
+
+.level-symbol-select {
+    flex: 1;
+    min-width: 0;
+    font-size: 11px;
+    padding: 4px 6px;
+}
+
+.level-color-input {
+    width: 30px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid var(--border-color, #ccc);
+    border-radius: 4px;
+    background: none;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.level-count {
+    font-size: 10px;
+    color: var(--text-muted, #888);
+    min-width: 26px;
+    text-align: right;
+    flex-shrink: 0;
+}
+
+/* Import drop zone */
+.import-drop-zone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 18px 12px;
+    border: 2px dashed var(--border-color, rgba(128, 128, 128, 0.4));
+    border-radius: 10px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-muted, #888);
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+}
+
+.import-drop-zone:hover,
+.import-drop-zone.drag-over {
+    border-color: var(--accent, #7c3aed);
+    background: rgba(124, 58, 237, 0.08);
+    color: var(--accent, #7c3aed);
+}
+
+/* Duotone ink pickers */
+#duoColorsRow input[type="color"] {
+    width: 42px;
+    height: 30px;
+    padding: 0;
+    border: 1px solid var(--border-color, #ccc);
+    border-radius: 6px;
+    background: none;
+    cursor: pointer;
+}
+
+/* Library modal list */
+.library-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 10px;
+    max-height: 420px;
+    overflow-y: auto;
+}
+
+.library-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px;
+    border: 1px solid var(--border-color, rgba(128, 128, 128, 0.25));
+    border-radius: 10px;
+    background: var(--bg-secondary, transparent);
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 0.15s, transform 0.1s;
+}
+
+.library-item:hover {
+    border-color: var(--accent, #7c3aed);
+    transform: translateY(-1px);
+}
+
+.library-item img,
+.library-thumb-empty {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 6px;
+    border: 1px solid rgba(128, 128, 128, 0.2);
+}
+
+.library-item-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.library-item-meta strong {
+    font-size: 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.library-item-meta span {
+    font-size: 10px;
+    color: var(--text-muted, #888);
+}
+
+/* Type badge on dashboard */
+.type-badge.type-pixelreveal {
+    background: rgba(245, 158, 11, 0.15);
+    color: #f59e0b;
+}

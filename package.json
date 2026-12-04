@@ -1,0 +1,21 @@
+{
+  "name": "pixel-art-designer",
+  "version": "1.0.0",
+  "description": "Pixel art design tool for creating color-by-number designs",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0"
+  },
+  "dependencies": {
+    "chess.js": "^1.4.0",
+    "dexie": "^4.4.2",
+    "jspdf": "^4.1.0",
+    "jszip": "^3.10.1",
+    "papaparse": "^5.5.3"
+  }
+}

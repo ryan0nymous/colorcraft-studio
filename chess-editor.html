@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chess Puzzle Editor — ColorCraft Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/styles/design-system.css">
+  <link rel="stylesheet" href="src/styles/components.css">
+  <link rel="stylesheet" href="src/styles/chess-editor.css">
+</head>
+<body class="chess-editor-body">
+
+  <!-- ── Top Bar ─────────────────────────────────────────────────────────── -->
+  <header class="ce-topbar">
+    <div class="ce-topbar-left">
+      <button class="ce-back-btn" id="ceBackBtn" title="Back to Dashboard">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="ce-book-title-wrap">
+        <span class="ce-label">Book</span>
+        <h1 class="ce-book-title" id="ceBookTitle" contenteditable="true" spellcheck="false">Untitled Chess Book</h1>
+      </div>
+      <div class="ce-band-badge" id="ceBandBadge">Beginner</div>
+    </div>
+    <div class="ce-topbar-center">
+      <div class="ce-stat"><span class="ce-stat-val" id="ceStatPuzzles">0</span><span class="ce-stat-lbl">puzzles</span></div>
+      <div class="ce-stat"><span class="ce-stat-val" id="ceStatChapters">0</span><span class="ce-stat-lbl">chapters</span></div>
+      <div class="ce-stat"><span class="ce-stat-val" id="ceStatPages">~0</span><span class="ce-stat-lbl">est. pages</span></div>
+    </div>
+    <div class="ce-topbar-right">
+      <button class="ce-btn ce-btn-ghost" id="ceSettingsBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Settings
+      </button>
+      <button class="ce-btn ce-btn-secondary" id="ceSaveBtn" title="Save to Local Storage">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        Save
+      </button>
+
+      <button class="ce-btn ce-btn-ghost ce-btn-icon-only" id="ceBackupBtn" title="Download Project Backup (.json)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      </button>
+
+      <button class="ce-btn ce-btn-ghost ce-btn-icon-only" id="ceRestoreBtn" title="Restore From Backup (.json)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      </button>
+
+      <button class="ce-btn ce-btn-primary" id="ceExportBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        Export PDF
+      </button>
+      <button class="ce-btn ce-btn-ghost ce-btn-icon-only" id="ceDataManagerBtn" title="Local Data Manager">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ── Main Three-Panel Layout ──────────────────────────────────────────── -->
+  <div class="ce-layout">
+
+    <!-- ── LEFT PANEL: Puzzle Fetcher ────────────────────────────────────── -->
+    <aside class="ce-panel ce-panel-left" id="cePanelLeft">
+      <div class="ce-panel-header">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span>Fetch Puzzles</span>
+        <span id="ceTokenBadge" class="ce-token-badge"></span>
+      </div>
+
+      <!-- Filter Controls -->
+      <div class="ce-filters">
+
+        <div class="ce-field">
+          <label class="ce-field-label">Motif / Theme</label>
+          <!-- Populated dynamically from LICHESS_THEMES by chess-editor.js -->
+          <select class="ce-select" id="ceThemeSelect"></select>
+        </div>
+
+        <div class="ce-field">
+          <label class="ce-field-label">Rating Filter <span class="ce-hint">(internal)</span></label>
+          <div class="ce-range-row">
+            <input type="number" class="ce-number-input" id="ceRatingMin" value="600" min="400" max="3000" step="50" placeholder="Min">
+            <span class="ce-range-sep">–</span>
+            <input type="number" class="ce-number-input" id="ceRatingMax" value="1100" min="400" max="3000" step="50" placeholder="Max">
+          </div>
+        </div>
+
+        <div class="ce-field">
+          <label class="ce-field-label">Fetch Count</label>
+          <input type="number" class="ce-input" id="ceFetchCount" value="25" min="1" max="100">
+        </div>
+
+        <div class="ce-field ce-field-inline">
+          <input type="checkbox" class="ce-checkbox" id="ceStrictMove1">
+          <label class="ce-field-label" for="ceStrictMove1">Strict: Tactic on Move 1</label>
+        </div>
+
+        <button class="ce-btn ce-btn-primary ce-btn-full" id="ceFetchBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          Fetch from Lichess
+        </button>
+      </div>
+
+      <!-- Manual FEN Ingest -->
+      <div class="ce-filters" style="margin-top: 12px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 12px;">
+        <div class="ce-field">
+          <label class="ce-field-label">Manual FEN Ingest</label>
+          <div class="ce-range-row">
+            <input type="text" class="ce-input ce-input-sm" id="ceFenInput" placeholder="Paste FEN here...">
+            <button class="ce-btn ce-btn-secondary ce-btn-sm" id="ceIngestBtn">Ingest</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fetch Results -->
+      <div class="ce-results-header" id="ceResultsHeader" style="display:none;">
+        <div class="ce-results-meta">
+          <span id="ceResultsCount">0 puzzles found</span>
+          <select class="ce-select ce-select-sm" id="ceTargetChapter" title="Target Chapter"></select>
+        </div>
+        <button class="ce-btn-link" id="ceAddAllBtn">Add all →</button>
+      </div>
+      <div class="ce-results" id="ceResults">
+        <div class="ce-results-empty">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.4"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <p>Fetch puzzles to see results</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ── CENTER PANEL: Board Preview ──────────────────────────────────── -->
+    <main class="ce-panel ce-panel-center" id="cePanelCenter">
+
+      <!-- Results Grid (Library View) -->
+      <div class="ce-results-grid-wrap" id="ceResultsGridWrap" style="display:none;">
+        <div class="ce-grid-header">
+          <div class="ce-grid-title">
+            <span id="ceGridCount">0</span> puzzles found
+          </div>
+          <div class="ce-grid-actions">
+            <button class="ce-btn ce-btn-secondary ce-btn-sm" id="ceGridAddAll">Add All to Chapter</button>
+          </div>
+        </div>
+        <div class="ce-results-grid" id="ceResultsGrid"></div>
+      </div>
+
+      <!-- ── EDITOR LAYOUT: Side-by-side Board and Meta ─────────────────── -->
+      <div class="ce-editor-layout" id="ceEditorLayout" style="display:none;">
+        
+        <!-- Left Column: Board + Moves -->
+        <div class="ce-board-column">
+          <div class="ce-board-wrap" id="ceBoardWrap">
+            <div class="ce-board-container">
+              <canvas id="ceBoardCanvas" width="480" height="480"></canvas>
+              <div class="ce-side-indicator" id="ceSideIndicator">White to move</div>
+            </div>
+
+            <!-- Move list (figurine notation) — Moved Up -->
+            <div class="ce-movelist" id="ceMoveList">
+              <div class="ce-movelist-empty">Select a puzzle to see moves</div>
+            </div>
+
+            <!-- Footer controls: Back button and Playback together -->
+            <div class="ce-controls-row">
+              <button class="ce-btn ce-btn-ghost ce-btn-sm" id="ceBackToLibrary" title="Back to Puzzle Selection">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                Back to Results
+              </button>
+
+              <div class="ce-playback">
+                <button class="ce-play-btn" id="ceGoStart" title="Start">⏮</button>
+                <button class="ce-play-btn" id="ceStepBack" title="Back">◀</button>
+                <button class="ce-play-btn ce-play-main" id="cePlayPause" title="Play/Pause">▶</button>
+                <button class="ce-play-btn" id="ceStepFwd" title="Forward">▶</button>
+                <button class="ce-play-btn" id="ceGoEnd" title="End">⏭</button>
+              </div>
+
+              <button class="ce-btn ce-btn-ghost ce-btn-sm" id="ceNextFetchedPuzzle" title="Next puzzle in batch" style="display:none">
+                Next
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Metadata Panel -->
+        <div class="ce-meta-column">
+          <div class="ce-meta-panel" id="ceMetaPanel">
+            <div class="ce-meta-header">
+              <div class="ce-puzzle-id" id="cePuzzleId">B1-001</div>
+              <div class="ce-meta-tags" id="ceMetaTags"></div>
+            </div>
+
+            <div class="ce-meta-row">
+              <div class="ce-field ce-full">
+                <label class="ce-field-label">Motif Label</label>
+                <input type="text" class="ce-input" id="ceMetaMotif" placeholder="e.g. Pin, Fork, Mate in 2">
+              </div>
+            </div>
+
+            <div class="ce-field">
+              <label class="ce-field-label">Hint <span class="ce-hint">(shown before solution)</span></label>
+              <textarea class="ce-textarea" id="ceMetaHint" rows="2" placeholder="e.g. Look for a knight move that attacks two pieces at once."></textarea>
+            </div>
+
+            <div class="ce-field">
+              <label class="ce-field-label">Solution Moves <span class="ce-hint">(UCI format, e.g. e2e4 e7e5)</span></label>
+              <input type="text" class="ce-input" id="ceMetaMoves" placeholder="e.g. e2e4 e7e5">
+            </div>
+
+            <div class="ce-field">
+              <label class="ce-field-label">Explanation <span class="ce-hint">(shown after solution)</span></label>
+              <textarea class="ce-textarea" id="ceMetaExplanation" rows="3" placeholder="e.g. The knight fork wins material immediately — the opponent can only save one piece."></textarea>
+            </div>
+
+            <div class="ce-meta-actions">
+              <button class="ce-btn ce-btn-secondary" id="ceDiscardPuzzle">Discard</button>
+              <button class="ce-btn ce-btn-secondary hidden" id="ceSaveMeta">Save Changes</button>
+              <button class="ce-btn ce-btn-secondary" id="ceExportSinglePdf" title="Export this puzzle as a PDF">Export PDF</button>
+              <button class="ce-btn ce-btn-primary" id="ceAddToChapter">Add to Chapter</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty state -->
+      <div class="ce-board-empty" id="ceBoardEmpty">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3">
+          <rect x="3" y="3" width="18" height="18" rx="1"/>
+          <path d="M3 9h18M3 15h18M9 3v18M15 3v18" stroke-width="0.8"/>
+        </svg>
+        <p>Select a puzzle from the results list<br>to preview it here</p>
+      </div>
+    </main>
+
+    <!-- ── RIGHT PANEL: Book Structure ──────────────────────────────────── -->
+    <aside class="ce-panel ce-panel-right" id="cePanelRight">
+      <div class="ce-panel-header">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>Book Structure</span>
+        <button class="ce-btn-icon" id="ceAddChapterBtn" title="Add Chapter">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+      </div>
+
+      <!-- Chapter target selector (for adding puzzles) -->
+      <div class="ce-chapter-target">
+        <label class="ce-field-label">Adding to:</label>
+        <select class="ce-select ce-select-sm" id="ceTargetChapterSidebar">
+          <option value="">— select chapter —</option>
+        </select>
+      </div>
+
+      <!-- Chapter list -->
+      <div class="ce-chapter-list" id="ceChapterList">
+        <div class="ce-chapters-empty">
+          <p>No chapters yet.<br>Click + to add one.</p>
+        </div>
+      </div>
+
+      <!-- Export Companion Data -->
+      <div class="ce-panel-footer">
+        <button class="ce-btn ce-btn-ghost ce-full" id="ceExportJsonBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Export companion-data.json
+        </button>
+        <button class="ce-btn ce-btn-ghost ce-full" id="ceExportSpecialBtn" style="margin-top: 8px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Export Chapter PDF
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ── Add Chapter Modal ─────────────────────────────────────────────────── -->
+  <div id="ceChapterModal" class="ce-modal hidden">
+    <div class="ce-modal-box">
+      <div class="ce-modal-header">
+        <h3>Add Chapter</h3>
+        <button class="ce-modal-close" id="ceCloseChapterModal">✕</button>
+      </div>
+      <div class="ce-modal-body">
+        <div class="ce-field">
+          <label class="ce-field-label">Chapter Title</label>
+          <input type="text" class="ce-input" id="ceChapterTitle" placeholder="e.g. Chapter 3: The Fork">
+        </div>
+        <div class="ce-field">
+          <label class="ce-field-label">Primary Motif</label>
+          <!-- Populated dynamically from LICHESS_THEMES by chess-editor.js -->
+          <select class="ce-select" id="ceChapterMotif"></select>
+        </div>
+      </div>
+      <div class="ce-modal-footer">
+        <button class="ce-btn ce-btn-secondary" id="ceCancelChapter">Cancel</button>
+        <button class="ce-btn ce-btn-primary" id="ceConfirmChapter">Add Chapter</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Book Settings Modal ───────────────────────────────────────────────── -->
+  <div id="ceSettingsModal" class="ce-modal hidden">
+    <div class="ce-modal-box">
+      <div class="ce-modal-header">
+        <h3>Book Settings</h3>
+        <button class="ce-modal-close" id="ceCloseSettingsModal">✕</button>
+      </div>
+      <div class="ce-modal-body">
+        <div class="ce-field">
+          <label class="ce-field-label">Volume Number</label>
+          <input type="number" class="ce-input" id="ceBookNum" value="1" min="1" max="99">
+        </div>
+        <div class="ce-field">
+          <label class="ce-field-label">Rating Band (Marketing-facing)</label>
+          <select class="ce-select" id="ceRatingBand">
+            <option value="beginner">Beginner (up to 800 online rapid)</option>
+            <option value="800-1200">800–1200 online rapid</option>
+            <option value="1200-1600">1200–1600 online rapid</option>
+            <option value="1600+">1600+ online rapid</option>
+          </select>
+        </div>
+        <div class="ce-field">
+          <label class="ce-field-label">Book Size</label>
+          <select class="ce-select" id="ceBookSize">
+            <option value="8.5x11">8.5 × 11 in (US Letter)</option>
+            <option value="8x10">8 × 10 in</option>
+            <option value="6x9">6 × 9 in (Trade Paperback)</option>
+          </select>
+        </div>
+        <div class="ce-field">
+          <label class="ce-field-label">Companion Site Base URL</label>
+          <input type="text" class="ce-input" id="ceCompanionUrl" placeholder="https://yoursite.com">
+        </div>
+        <div class="ce-field">
+          <label class="ce-field-label">Lichess API Token</label>
+          <input type="password" class="ce-input" id="ceLichessToken" placeholder="Paste your token here">
+          <div class="ce-hint">From lichess.org/account/oauth/token/create (No scopes needed)</div>
+        </div>
+      </div>
+      <div class="ce-modal-footer">
+        <button class="ce-btn ce-btn-secondary" id="ceCancelSettings">Cancel</button>
+        <button class="ce-btn ce-btn-primary" id="ceSaveSettingsBtn">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Data Manager Modal ───────────────────────────────────────────────── -->
+  <div id="ceDataManagerModal" class="ce-modal hidden">
+    <div class="ce-modal-box">
+      <div class="ce-modal-header">
+        <h3>Local Data Manager</h3>
+        <button class="ce-modal-close" id="ceCloseDataModal">✕</button>
+      </div>
+      <div class="ce-modal-body">
+        <div class="ce-data-stats">
+          <div class="ce-data-stat">
+            <span class="ce-data-stat-val" id="ceLocalCount">0</span>
+            <span class="ce-data-stat-lbl">Puzzles Indexed</span>
+          </div>
+          <div class="ce-data-stat ceStorageStat">
+            <span class="ce-data-stat-val" id="ceStorageHealth">0%</span>
+            <span class="ce-data-stat-lbl" id="ceStorageLabel">Storage Used</span>
+          </div>
+          <div class="ce-data-status" id="ceDataStatus">Database Ready</div>
+        </div>
+
+        <div class="ce-data-import-box" id="ceImportDropZone">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" opacity="0.4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <p>Drag & Drop <b>lichess_db_puzzle.csv</b> here</p>
+          <div class="ce-import-filters">
+            <div class="ce-filter-field">
+              <label>Min Rating</label>
+              <input type="number" id="ceImportMinRating" value="0" min="0" max="4000">
+            </div>
+            <div class="ce-filter-field">
+              <label>Max Rating</label>
+              <input type="number" id="ceImportMaxRating" value="1300" min="0" max="4000">
+            </div>
+          </div>
+          <p class="ce-hint">Or click to select file</p>
+          <input type="file" id="ceFileInput" class="hidden" accept=".csv">
+        </div>
+
+        <div class="ce-progress-wrap hidden" id="ceImportProgressWrap">
+          <div class="ce-progress-bar">
+            <div class="ce-progress-fill" id="ceImportProgressBar" style="width: 0%"></div>
+          </div>
+          <div class="ce-progress-label" id="ceImportProgressLabel">Processing...</div>
+        </div>
+
+        <div class="ce-info-box">
+          <p>Moving to a local database solves Lichess API rate-limits and timeouts. Once indexed, you can search 3 million+ puzzles instantly and offline.</p>
+        </div>
+      </div>
+      <div class="ce-modal-footer">
+        <button class="ce-btn ce-btn-ghost" id="ceClearDataBtn">Clear Database</button>
+        <button class="ce-btn ce-btn-secondary" id="ceCloseDataBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Export Options Modal ───────────────────────────────────────────────── -->
+  <div id="ceExportModal" class="ce-modal hidden">
+    <div class="ce-modal-box">
+      <div class="ce-modal-header">
+        <h3>Export Settings</h3>
+        <button class="ce-modal-close" id="ceCloseExportModal">✕</button>
+      </div>
+      <div class="ce-modal-body">
+        <div class="ce-field">
+          <label class="ce-field-label">Content to Include</label>
+          <div style="display: flex; gap: 16px; margin-top: 8px;">
+            <label style="display: flex; align-items: center; gap: 6px;">
+              <input type="checkbox" id="ceExportIncludePuzzles" checked> Puzzles
+            </label>
+            <label style="display: flex; align-items: center; gap: 6px;">
+              <input type="checkbox" id="ceExportIncludeSolutions" checked> Solutions
+            </label>
+          </div>
+        </div>
+        <div class="ce-field" style="margin-top: 16px;">
+          <label class="ce-field-label">Puzzles to Export</label>
+          <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px;">
+            <label style="display: flex; align-items: center; gap: 6px;">
+              <input type="radio" name="ceExportPages" value="all" checked> All Puzzles in Chapter
+            </label>
+            <label style="display: flex; align-items: center; gap: 6px;">
+              <input type="radio" name="ceExportPages" value="custom"> Filter by ID:
+              <input type="text" class="ce-input" id="ceExportPageRange" placeholder="e.g. B1-007 - B1-026" style="padding: 4px; font-size: 13px;" disabled>
+            </label>
+          </div>
+          <div class="ce-hint" style="margin-top: 6px;">Enter a range or list of puzzle IDs to include (e.g. B1-007 - B1-026, or B1-007, B1-010).</div>
+        </div>
+      </div>
+      <div class="ce-modal-footer">
+        <button class="ce-btn ce-btn-secondary" id="ceCancelExport">Cancel</button>
+        <button class="ce-btn ce-btn-primary" id="ceConfirmExport">Generate PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="ce-toast hidden" id="ceToast"></div>
+
+  <script type="module" src="src/js/chess-editor.js"></script>
+</body>
+</html>

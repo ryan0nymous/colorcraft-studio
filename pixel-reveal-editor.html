@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ColorCraft Studio - Pixel Reveal Editor</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="src/styles/design-system.css">
+    <link rel="stylesheet" href="src/styles/components.css">
+    <link rel="stylesheet" href="src/styles/nonogram-editor.css">
+    <link rel="stylesheet" href="src/styles/pixel-reveal-editor.css">
+</head>
+
+<body>
+    <div class="editor-container">
+        <!-- Top Header -->
+        <header class="editor-header">
+            <div class="header-left">
+                <a href="./" class="btn btn-ghost btn-sm" title="Back to Dashboard">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5M12 19l-7-7 7-7" />
+                    </svg>
+                </a>
+                <div class="divider-vertical"></div>
+                <div class="workspace-display" style="display: flex; align-items: center; gap: 8px;">
+                    <span class="text-xs text-muted"
+                        style="text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600;">Workspace:</span>
+                    <input type="text" class="project-title-input" id="workspaceTitleInput" value="Loading..."
+                        spellcheck="false" title="Click to rename workspace"
+                        style="font-weight: 700; color: var(--color-primary);" />
+                </div>
+                <div class="mode-status-badge pixelreveal-badge" title="Pixel Reveal Designer Mode">
+                    <span class="status-dot pixelreveal"></span>
+                    <span class="status-text">Pixel Reveal</span>
+                </div>
+            </div>
+
+            <div class="header-center">
+                <div class="toolbar-pill" id="toolbar">
+                    <button class="tool-btn active" data-tool="paint" title="Paint (P)">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M12 19l7-7 3 3-7 7-3-3z" />
+                            <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
+                            <path d="M2 2l7.586 7.586" />
+                            <circle cx="11" cy="11" r="2" />
+                        </svg>
+                        <span class="tool-shortcut">P</span>
+                    </button>
+                    <button class="tool-btn" data-tool="fill" title="Fill (F)">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                        </svg>
+                        <span class="tool-shortcut">F</span>
+                    </button>
+                    <button class="tool-btn" data-tool="erase" title="Erase (E)">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M20 20H7L3 16l10-10 8 8-1 6z" />
+                            <path d="M10 10l4 4" />
+                        </svg>
+                        <span class="tool-shortcut">E</span>
+                    </button>
+                    <button class="tool-btn" data-tool="eyedropper" title="Eyedropper (I)">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="m2 22 1-1h3l9-9" />
+                            <path d="M3 21v-3l9-9" />
+                            <path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l-3-3Z" />
+                        </svg>
+                        <span class="tool-shortcut">I</span>
+                    </button>
+                </div>
+
+                <!-- View mode segmented control -->
+                <div class="toolbar-pill view-mode-pill">
+                    <button class="tool-btn" data-viewmode="puzzle" title="Puzzle view — numbers in cells">
+                        Puzzle
+                    </button>
+                    <button class="tool-btn active" data-viewmode="solution" title="Solution view — symbols in cells">
+                        Solution
+                    </button>
+                </div>
+            </div>
+
+            <div class="header-right">
+                <button class="btn btn-ghost btn-sm" id="undoBtn" title="Undo (Ctrl+Z)">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 7v6h6" />
+                        <path d="M21 17a9 9 0 00-9-9 9 9 0 00-6 2.3L3 13" />
+                    </svg>
+                </button>
+                <button class="btn btn-ghost btn-sm" id="redoBtn" title="Redo (Ctrl+Y)">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 7v6h-6" />
+                        <path d="M3 17a9 9 0 019-9 9 9 0 016 2.3l3 2.7" />
+                    </svg>
+                </button>
+                <button class="btn btn-secondary btn-sm" id="exportBtn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="7 10 12 15 17 10" />
+                        <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                    Export
+                </button>
+                <button class="btn btn-secondary btn-sm" id="saveAsNewBtn"
+                    title="Save as new design inside current workspace">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                        <polyline points="14 2 14 8 20 8" />
+                        <line x1="12" y1="18" x2="12" y2="12" />
+                        <line x1="9" y1="15" x2="15" y2="15" />
+                    </svg>
+                    Save as New
+                </button>
+                <button class="btn btn-primary btn-sm" id="saveBtn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+                        <polyline points="17 21 17 13 7 13 7 21" />
+                        <polyline points="7 3 7 8 15 8" />
+                    </svg>
+                    Save
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Editor Area -->
+        <div class="editor-main">
+            <!-- Left Sidebar Toggle -->
+            <button class="sidebar-toggle sidebar-toggle-left" id="toggleLeftSidebar" title="Toggle left panel">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M15 18l-6-6 6-6" />
+                </svg>
+            </button>
+
+            <!-- Left Sidebar -->
+            <aside class="sidebar-left" id="sidebarLeft">
+
+                <!-- Import Section -->
+                <div class="sidebar-section">
+                    <div class="accordion-header" data-target="importBody">
+                        <h3 class="sidebar-title">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" style="vertical-align: -2px; margin-right: 6px;">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <polyline points="17 8 12 3 7 8" />
+                                <line x1="12" y1="3" x2="12" y2="15" />
+                            </svg>
+                            Import
+                        </h3>
+                        <svg class="accordion-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path d="M6 9l6 6 6-6" />
+                        </svg>
+                    </div>
+                    <div class="accordion-body" id="importBody">
+                        <div class="import-drop-zone" id="importDropZone">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.5">
+                                <rect x="3" y="3" width="18" height="18" rx="2" />
+                                <circle cx="8.5" cy="8.5" r="1.5" />
+                                <path d="M21 15l-5-5L5 21" />
+                            </svg>
+                            <span>Drop a PNG here or onto the canvas<br>or click to browse</span>
+                            <span class="text-xs text-muted" id="importFileName"></span>
+                        </div>
+                        <input type="file" id="importFileInput" accept="image/*" style="display:none;">
+
+                        <div class="form-group" style="margin-top:10px;">
+                            <label class="form-label" for="importFitSelect">Fit</label>
+                            <select id="importFitSelect" class="select">
+                                <option value="contain">Contain (letterbox)</option>
+                                <option value="cover">Cover (crop)</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                            <input type="checkbox" id="importInvertCheck">
+                            <label class="form-label" for="importInvertCheck" style="margin:0;">Invert</label>
+                            <input type="checkbox" id="importDitherCheck" style="margin-left:10px;">
+                            <label class="form-label" for="importDitherCheck" style="margin:0;">Dither</label>
+                            <input type="checkbox" id="importAutoContrastCheck" checked style="margin-left:10px;">
+                            <label class="form-label" for="importAutoContrastCheck" style="margin:0;">Auto-contrast</label>
+                        </div>
+                        <div class="form-group" style="display:flex; gap:8px;">
+                            <div style="flex:1;">
+                                <label class="form-label" for="importWhiteCutSelect">White cut</label>
+                                <select id="importWhiteCutSelect" class="select">
+                                    <option value="0">Off</option>
+                                    <option value="0.04">4%</option>
+                                    <option value="0.06" selected>6%</option>
+                                    <option value="0.10">10%</option>
+                                    <option value="0.15">15%</option>
+                                    <option value="0.20">20%</option>
+                                </select>
+                            </div>
+                            <div style="flex:1;">
+                                <label class="form-label" for="importGammaSelect">Gamma: <span id="importGammaVal">1.2</span></label>
+                                <input type="range" id="importGammaSelect" min="0" max="4" step="1" value="2" style="width:100%;margin-top:4px;">
+                            </div>
+                        </div>
+                        <button class="btn btn-secondary btn-full btn-sm" id="reapplyImportBtn">
+                            ↺ Re-apply with options
+                        </button>
+                        <button class="btn btn-secondary btn-full btn-sm" id="cropAdjustBtn"
+                            style="margin-top:6px; display:none;" title="Drag to reposition which part of the source image fills the grid">
+                            ✥ Adjust Crop Position
+                        </button>
+                        <button class="btn btn-secondary btn-full btn-sm" id="importFromLibraryBtn"
+                            style="margin-top:8px;" title="Convert a saved Nonogram or Pixel design">
+                            📚 Import from Library
+                        </button>
+                        <p class="form-hint" style="margin-top: 6px;">Drag a nonogram or pixel PNG anywhere onto the
+                            page — the grid fills and the puzzle name is taken from the filename.</p>
+                    </div>
+                </div>
+
+                <!-- Puzzle Info -->
+                <div class="sidebar-section">
+                    <div class="accordion-header" data-target="infoBody">
+                        <h3 class="sidebar-title">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" style="vertical-align: -2px; margin-right: 6px;">
+                                <circle cx="12" cy="12" r="10" />
+                                <line x1="12" y1="16" x2="12" y2="12" />
+                                <line x1="12" y1="8" x2="12.01" y2="8" />
+                            </svg>
+                            Puzzle Info
+                        </h3>
+                        <svg class="accordion-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path d="M6 9l6 6 6-6" />
+                        </svg>
+                    </div>
+                    <div class="accordion-body" id="infoBody">
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <span class="info-label">Filled Cells</span>
+                                <span class="info-value" id="filledCount">0</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Grid Size</span>
+                                <span class="info-value" id="gridSizeInfo">30×30</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Levels Used</span>
+                                <span class="info-value" id="levelsUsedInfo">0</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Mode</span>
+                                <span class="info-value" id="modeInfo">Mono</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shading Levels (palette) -->
+                <div class="sidebar-section">
+                    <div class="accordion-header" data-target="shadingBody">
+                        <h3 class="sidebar-title">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" style="vertical-align: -2px; margin-right: 6px;">
+                                <circle cx="13.5" cy="6.5" r="2.5" />
+                                <circle cx="17.5" cy="10.5" r="2.5" />
+                                <circle cx="8.5" cy="7.5" r="2.5" />
+                                <circle cx="6.5" cy="12.5" r="2.5" />
+                                <path
+                                    d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 011.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
+                            </svg>
+                            Shading Levels
+                        </h3>
+                        <svg class="accordion-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path d="M6 9l6 6 6-6" />
+                        </svg>
+                    </div>
+                    <div class="accordion-body" id="shadingBody">
+                        <div class="form-group" style="display:flex; gap:8px;">
+                            <div style="flex:1;">
+                                <label class="form-label" for="modeSelect">Mode</label>
+                                <select id="modeSelect" class="select">
+                                    <option value="mono">Monochrome</option>
+                                    <option value="duo">Duotone</option>
+                                </select>
+                            </div>
+                            <div style="flex:1;">
+                                <label class="form-label" for="shadeCountSelect">Levels</label>
+                                <select id="shadeCountSelect" class="select">
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5</option>
+                                    <option value="6" selected>6</option>
+                                    <option value="7">7</option>
+                                    <option value="8">8</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group" id="duoColorsRow" style="display:none; gap:10px; align-items:center;">
+                            <label class="form-label" style="margin:0;">Inks:</label>
+                            <input type="color" id="duoColorA" value="#1d4ed8" title="First ink color">
+                            <input type="color" id="duoColorB" value="#dc2626" title="Second ink color">
+                        </div>
+
+                        <div class="form-group" id="penColorRow" style="display:flex; gap:10px; align-items:center;">
+                            <label class="form-label" style="margin:0; white-space:nowrap;">Ink Color:</label>
+                            <input type="color" id="penColorInput" value="#000000" title="Single ink color for this puzzle">
+                            <span style="font-size:11px; color:var(--text-muted,#888);">Use any color — levels are tints of this ink</span>
+                        </div>
+
+                        <div id="levelList" class="level-list"></div>
+
+                        <button class="btn btn-secondary btn-full btn-sm" id="rebuildRampBtn" style="margin-top:8px;"
+                            title="Regenerate shade colors & symbols from mode settings">
+                            ↺ Rebuild Ramp
+                        </button>
+                        <p class="form-hint" style="margin-top:6px;">
+                            Click a level to paint with it. Keys 1–8 select shades, 0 = empty. Right-click erases.
+                        </p>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Canvas Area -->
+            <div class="canvas-container">
+                <div class="canvas-wrapper" id="canvasWrapper">
+                    <canvas id="pixelRevealCanvas"></canvas>
+                </div>
+
+                <!-- Floating Zoom Controls -->
+                <div class="floating-controls floating-controls-left" id="floatingZoom">
+                    <button class="btn btn-ghost btn-sm" id="zoomOutBtn" title="Zoom Out">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="11" cy="11" r="8" />
+                            <path d="m21 21-4.35-4.35" />
+                            <line x1="8" y1="11" x2="14" y2="11" />
+                        </svg>
+                    </button>
+                    <span class="zoom-level" id="zoomLevel">100%</span>
+                    <button class="btn btn-ghost btn-sm" id="zoomInBtn" title="Zoom In">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="11" cy="11" r="8" />
+                            <path d="m21 21-4.35-4.35" />
+                            <line x1="11" y1="8" x2="11" y2="14" />
+                            <line x1="8" y1="11" x2="14" y2="11" />
+                        </svg>
+                    </button>
+                    <button class="btn btn-ghost btn-sm" id="zoomFitBtn" title="Fit to view">⊡</button>
+                </div>
+            </div>
+
+            <!-- Right Sidebar Toggle -->
+            <button class="sidebar-toggle sidebar-toggle-right" id="toggleRightSidebar" title="Toggle right panel">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 18l6-6-6-6" />
+                </svg>
+            </button>
+
+            <!-- Right Sidebar -->
+            <aside class="sidebar-right" id="sidebarRight">
+                <!-- Puzzle Settings -->
+                <div class="sidebar-section">
+                    <div class="accordion-header" data-target="settingsBody">
+                        <h3 class="sidebar-title">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" style="vertical-align: -2px; margin-right: 6px;">
+                                <circle cx="12" cy="12" r="3" />
+                                <path
+                                    d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z" />
+                            </svg>
+                            Puzzle Settings
+                        </h3>
+                        <svg class="accordion-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path d="M6 9l6 6 6-6" />
+                        </svg>
+                    </div>
+                    <div class="accordion-body" id="settingsBody">
+                        <div class="form-group">
+                            <label class="form-label" for="puzzleTitleInput">Puzzle Title</label>
+                            <input type="text" id="puzzleTitleInput" class="form-input" placeholder="My Pixel Reveal">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Grid Presets</label>
+                            <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                                <button class="btn btn-ghost btn-sm grid-preset-btn" data-size="30x40" style="font-size:11px; padding:4px 9px;">30×40</button>
+                                <button class="btn btn-ghost btn-sm grid-preset-btn" data-size="44x60" title="Recommended for KDP 8.5×11" style="font-size:11px; padding:4px 9px;">44×60 ★</button>
+                                <button class="btn btn-ghost btn-sm grid-preset-btn" data-size="56x76" style="font-size:11px; padding:4px 9px;">56×76</button>
+                                <button class="btn btn-ghost btn-sm grid-preset-btn" data-size="30x30" style="font-size:11px; padding:4px 9px;">30×30</button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Grid Size</label>
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <div style="position: relative; flex: 1;">
+                                    <span
+                                        style="position: absolute; left: 8px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 11px; font-weight: 700; pointer-events: none;">W</span>
+                                    <input type="number" id="gridWidthInput" class="form-input" value="30" min="5"
+                                        max="150"
+                                        style="text-align: center; padding: 6px; padding-left: 20px; width: 100%;">
+                                </div>
+                                <div style="position: relative; flex: 1;">
+                                    <span
+                                        style="position: absolute; left: 8px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 11px; font-weight: 700; pointer-events: none;">H</span>
+                                    <input type="number" id="gridHeightInput" class="form-input" value="30" min="5"
+                                        max="150"
+                                        style="text-align: center; padding: 6px; padding-left: 20px; width: 100%;">
+                                </div>
+                                <button class="btn btn-secondary btn-sm" id="applyGridSizeBtn"
+                                    title="Apply grid size">✓</button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="bookSizeSelect">Book Size</label>
+                            <select id="bookSizeSelect" class="select">
+                                <option value="8.5x11">8.5 × 11"</option>
+                                <option value="8.27x11.69">A4 (8.27 × 11.69")</option>
+                                <option value="8x10">8 × 10"</option>
+                                <option value="8.5x8.5">8.5 × 8.5"</option>
+                                <option value="6x9">6 × 9"</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Export Options -->
+                <div class="sidebar-section">
+                    <div class="accordion-header" data-target="exportBody">
+                        <h3 class="sidebar-title">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" style="vertical-align: -2px; margin-right: 6px;">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <polyline points="7 10 12 15 17 10" />
+                                <line x1="12" y1="15" x2="12" y2="3" />
+                            </svg>
+                            Export
+                        </h3>
+                        <svg class="accordion-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path d="M6 9l6 6 6-6" />
+                        </svg>
+                    </div>
+                    <div class="accordion-body" id="exportBody">
+                        <div class="form-group" style="display:flex; gap:14px; flex-wrap:wrap;">
+                            <label style="display:flex; align-items:center; gap:6px; font-size:12px;">
+                                <input type="checkbox" id="exportTitleCheck" checked> Title
+                            </label>
+                            <label style="display:flex; align-items:center; gap:6px; font-size:12px;">
+                                <input type="checkbox" id="exportLegendCheck" checked> Legend
+                            </label>
+                            <label style="display:flex; align-items:center; gap:6px; font-size:12px;">
+                                <input type="checkbox" id="exportSolutionCheck" checked> Solution page
+                            </label>
+                        </div>
+                        <button class="btn btn-secondary btn-full btn-sm" id="exportPngPuzzleBtn">
+                            📄 Export Puzzle Page (PNG)
+                        </button>
+                        <button class="btn btn-secondary btn-full btn-sm" id="exportPngSolutionBtn"
+                            style="margin-top: 6px;">
+                            📋 Export Solution Page (PNG)
+                        </button>
+                        <button class="btn btn-secondary btn-full btn-sm" id="exportPdfBtn" style="margin-top: 6px;">
+                            📕 Export PDF (Puzzle + Solution)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Danger Zone -->
+                <div class="sidebar-section">
+                    <button class="btn btn-danger btn-full" id="clearCanvasBtn" style="margin-top: 10px;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path
+                                d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+                            </path>
+                        </svg>
+                        Clear Grid
+                    </button>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Library Import Modal -->
+    <div class="modal hidden" id="libraryModal">
+        <div class="modal-content" style="max-width: 640px;">
+            <div class="modal-header">
+                <h3>Import from Library</h3>
+                <button class="modal-close" id="closeLibraryModal">&times;</button>
+            </div>
+            <div class="modal-body" style="padding: 20px;">
+                <div style="display:flex; align-items:center; gap:16px; margin-bottom:12px; flex-wrap:wrap;">
+                    <p class="text-muted text-xs" style="margin:0; flex:1;">
+                        Pick a saved Nonogram or Pixel design — its solution will be converted into shading levels and resampled to your target grid size.
+                    </p>
+                    <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+                        <span style="font-size:11px; font-weight:600; color:var(--text-muted,#888);">Fit mode:</span>
+                        <label style="display:flex; align-items:center; gap:4px; font-size:11px; cursor:pointer;">
+                            <input type="radio" name="libResampleMode" id="libResampleFit" value="fit" checked>
+                            Fit (letterbox)
+                        </label>
+                        <label style="display:flex; align-items:center; gap:4px; font-size:11px; cursor:pointer;">
+                            <input type="radio" name="libResampleMode" id="libResampleFill" value="fill">
+                            Fill (crop)
+                        </label>
+                    </div>
+                </div>
+                <div id="libraryList" class="library-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="src/js/pixel-reveal-editor.js"></script>
+</body>
+
+</html>

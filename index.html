@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ColorCraft Studio - Create stunning color-by-number designs">
+  <title>ColorCraft Studio</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="src/styles/design-system.css">
+  <link rel="stylesheet" href="src/styles/components.css">
+  <link rel="stylesheet" href="src/styles/dashboard.css">
+</head>
+
+<body>
+  <div class="app-container">
+    <!-- Storage Warning Banner -->
+    <div id="storageWarning" class="storage-warning-banner hidden">
+      <div class="warning-content">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+          <line x1="12" y1="9" x2="12" y2="13" />
+          <line x1="12" y1="17" x2="12.01" y2="17" />
+        </svg>
+        <span><strong>Storage Risk:</strong> Chrome has denied persistence. Your data may be deleted if disk space is
+          low. <a href="#" id="retryPersistence">Retry?</a></span>
+        <button id="dismissStorageWarning" class="icon-btn" style="margin-left: auto; color: inherit;" title="Dismiss">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="dashboardSidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="8" fill="url(#gradient)" />
+            <circle cx="16" cy="14" r="8" stroke="white" stroke-width="1.5" fill="none" opacity="0.9" />
+            <circle cx="12" cy="12" r="2" fill="white" opacity="0.9" />
+            <circle cx="18" cy="11" r="1.5" fill="white" opacity="0.7" />
+            <circle cx="20" cy="15" r="1.5" fill="white" opacity="0.7" />
+            <circle cx="11" cy="16" r="1.5" fill="white" opacity="0.7" />
+            <path d="M16 22c1.5 0 2.5-1 2.5-2.5s-2.5-2.5-2.5-2.5-2.5 1-2.5 2.5S14.5 22 16 22z" fill="white"
+              opacity="0.9" />
+            <defs>
+              <linearGradient id="gradient" x1="0" y1="0" x2="32" y2="32">
+                <stop offset="0%" stop-color="#7c3aed" />
+                <stop offset="50%" stop-color="#ec4899" />
+                <stop offset="100%" stop-color="#f97316" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <h1 class="logo-text">ColorCraft Studio</h1>
+        </div>
+      </div>
+
+      <div class="sidebar-content">
+        <div class="workspace-section">
+          <div class="sidebar-section-header">
+            <span>Workspaces</span>
+            <button class="icon-btn" id="addWorkspaceBtn" title="New Workspace">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+            </button>
+          </div>
+          <div id="workspaceList" class="workspace-list">
+            <!-- Workspaces will be dynamically loaded here -->
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="#" class="nav-item active" id="navAll">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2L2 7l10 5 10-5-10-5z" />
+              <path d="M2 17l10 5 10-5M2 12l10 5 10-5" />
+            </svg>
+            <span>All Designs</span>
+          </a>
+
+          <div class="sidebar-section">
+            <div class="sidebar-section-header" id="folderSectionToggle">
+              <svg class="section-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+              <span>Folders</span>
+              <button class="icon-btn" id="addFolderBtn" title="New Folder">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+              </button>
+            </div>
+            <div id="folderList" class="folder-list">
+              <!-- Folders will be dynamically loaded here -->
+            </div>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer — Tools Section -->
+      <div class="sidebar-footer">
+        <div class="sidebar-tools">
+          <div class="tools-header" id="toolsSectionToggle">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+            <span>Tools & Export</span>
+            <svg class="tools-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </div>
+          <div class="tools-body" id="toolsBody">
+            <label class="tool-checkbox">
+              <input type="checkbox" id="forceAlphanumericToggle">
+              <span>Force Alphanumeric (Bulk Only)</span>
+            </label>
+            <label class="tool-checkbox">
+              <input type="checkbox" id="presentationModeToggle">
+              <span>Presentation Mode (Gallery)</span>
+            </label>
+            <button class="tool-action-btn" id="bulkExportBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span id="bulkExportText">Bulk Export All</span>
+            </button>
+            <button class="tool-action-btn" id="bulkPdfBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+              </svg>
+              <span id="bulkPdfText">Bulk PDF Export</span>
+            </button>
+            <button class="tool-action-btn" id="exportVol1Btn" style="display:none;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                <text x="9" y="14" font-size="10" font-family="Arial" fill="currentColor">V1</text>
+              </svg>
+              <span>KDP Vol 1 (10-25)</span>
+            </button>
+            <button class="tool-action-btn" id="exportVol2Btn" style="display:none;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                <text x="9" y="14" font-size="10" font-family="Arial" fill="currentColor">V2</text>
+              </svg>
+              <span>KDP Vol 2 (30-45)</span>
+            </button>
+            <button class="tool-action-btn" id="revalidateAllBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21.5 2v6h-6M2 11.5a10 10 0 0 1 18.8-4.3M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <path d="M2.5 22v-6h6M22 12.5a10 10 0 0 1-18.8 4.2" />
+              </svg>
+              <span>Re-validate Nonograms</span>
+            </button>
+            <button class="tool-action-btn" id="refreshThumbnailsBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+              </svg>
+              <span>Refresh All Previews</span>
+            </button>
+            <button class="tool-action-btn" id="backupAllBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>Full Backup</span>
+            </button>
+            <button class="tool-action-btn" id="restoreBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+              <span>Restore Backup</span>
+            </button>
+          </div>
+        </div>
+        <input type="file" id="restoreFileInput" accept=".json" style="display: none;">
+      </div>
+    </aside>
+
+    <!-- Sidebar Toggle -->
+    <button class="dashboard-sidebar-toggle" id="toggleDashboardSidebar" title="Toggle Sidebar">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="15 18 9 12 15 6" />
+      </svg>
+    </button>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Dashboard Header -->
+      <header class="dashboard-welcome">
+        <div class="welcome-text">
+          <h2 class="welcome-title">Welcome back!</h2>
+          <p class="welcome-subtitle">What would you like to create today?</p>
+          <div id="dbStatus" class="db-status">Initializing database...</div>
+        </div>
+        <button class="btn-open-editor" id="openEditorBtn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+          </svg>
+          Open Editor
+        </button>
+      </header>
+
+      <!-- Quick Start Grid -->
+      <section class="quick-start-section">
+        <div class="quick-start-grid">
+          <button class="qs-card qs-pixel" id="qsPixelBtn">
+            <div class="qs-card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7" />
+                <rect x="14" y="3" width="7" height="7" />
+                <rect x="14" y="14" width="7" height="7" />
+                <rect x="3" y="14" width="7" height="7" />
+              </svg>
+            </div>
+            <div class="qs-card-content">
+              <h3>Pixel Designer</h3>
+              <p>Color-by-number grids</p>
+            </div>
+          </button>
+
+          <button class="qs-card qs-vector" id="qsVectorBtn">
+            <div class="qs-card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 3v18M3 12h18" stroke-dasharray="3 3" />
+                <circle cx="12" cy="12" r="4" />
+              </svg>
+            </div>
+            <div class="qs-card-content">
+              <h3>Vector CBN</h3>
+              <p>Mandalas & curves</p>
+            </div>
+          </button>
+
+          <button class="qs-card qs-nonogram" id="qsNonogramBtn">
+            <div class="qs-card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <path d="M7 7h4v4H7zM13 13h4v4h-4z" />
+              </svg>
+            </div>
+            <div class="qs-card-content">
+              <h3>Nonogram</h3>
+              <p>Logic Picross puzzles</p>
+            </div>
+          </button>
+
+          <button class="qs-card qs-chess" id="qsChessBtn">
+            <div class="qs-card-icon">
+              <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+                <rect x="4" y="4" width="6" height="6" fill="currentColor" opacity="0.9"/>
+                <rect x="10" y="10" width="6" height="6" fill="currentColor" opacity="0.9"/>
+                <text x="14" y="26" font-size="16" fill="currentColor">♞</text>
+              </svg>
+            </div>
+            <div class="qs-card-content">
+              <h3>Chess Tactics</h3>
+              <p>Puzzle workbooks</p>
+            </div>
+          </button>
+
+          <button class="qs-card qs-pixelreveal" id="qsPixelRevealBtn">
+            <div class="qs-card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <path d="M7 13l3-3" />
+                <path d="M13 17l4-4" />
+                <rect x="14" y="6" width="4" height="4" fill="currentColor" />
+              </svg>
+            </div>
+            <div class="qs-card-content">
+              <h3>Pixel Reveal</h3>
+              <p>Symbol shading pages</p>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Active Workspace Metadata -->
+      <div class="workspace-meta">
+        <h2 class="dashboard-title" id="dashboardTitle">My Collection</h2>
+        <p class="dashboard-subtitle" id="dashboardSubtitle">Saved designs and patterns</p>
+      </div>
+
+      <!-- Stats Bar -->
+      <div class="stats-bar" id="statsBar">
+        <div class="stat-pill">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <rect x="7" y="7" width="3" height="3" />
+            <rect x="14" y="7" width="3" height="3" />
+            <rect x="7" y="14" width="3" height="3" />
+            <rect x="14" y="14" width="3" height="3" />
+          </svg>
+          <span class="stat-value" id="statDesigns">0</span>
+          <span class="stat-label">Designs</span>
+        </div>
+        <div class="stat-pill">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+          </svg>
+          <span class="stat-value" id="statFolders">0</span>
+          <span class="stat-label">Folders</span>
+        </div>
+        <div class="stat-pill">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 16 14" />
+          </svg>
+          <span class="stat-value" id="statLastUpdated">—</span>
+          <span class="stat-label">Last updated</span>
+        </div>
+      </div>
+
+      <!-- Controls Bar -->
+      <div class="controls-bar">
+        <div class="search-bar">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input type="text" id="searchInput" class="search-input" placeholder="Search designs...">
+        </div>
+
+        <div class="sort-control" style="display: flex; gap: 8px; align-items: center;">
+          <button class="btn btn-secondary btn-sm" id="selectAllBtn" title="Select all designs in current view"
+            style="white-space: nowrap; height: 38px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+              <path d="M9 12l2 2 4-4" />
+            </svg>
+            Select All
+          </button>
+          <select id="sortSelect" class="sort-select">
+            <option value="updated_desc">Recently Updated</option>
+            <option value="created_desc">Newest First</option>
+            <option value="name_asc">Name (A-Z)</option>
+            <option value="difficulty_asc">Difficulty (Easy-Expert)</option>
+            <option value="difficulty_desc">Difficulty (Expert-Easy)</option>
+            <option value="size_asc">Size (Small-Large)</option>
+            <option value="size_desc">Size (Large-Small)</option>
+            <option value="cluestack_asc">Clue Stack (Min-Max)</option>
+            <option value="cluestack_desc">Clue Stack (Max-Min)</option>
+            <option value="timeout">Timeout First</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Projects Grid -->
+      <div class="projects-container">
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Projects will be dynamically loaded here -->
+          <div class="empty-state">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <line x1="9" y1="9" x2="15" y2="9" />
+              <line x1="9" y1="15" x2="15" y2="15" />
+            </svg>
+            <h3>No projects yet</h3>
+            <p>Create your first pixel art design to get started</p>
+            <button class="btn btn-primary" id="emptyStateBtn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+              Create Project
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bulk Actions Bar -->
+      <div id="bulkActionsBar" class="bulk-actions-bar">
+        <div class="bulk-info">
+          <span class="selection-count" id="selectionCount">0</span>
+          <span>Designs Selected</span>
+        </div>
+        <div class="bulk-btns">
+          <button class="bulk-btn" id="bulkMoveBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+            </svg>
+            Move to Folder
+          </button>
+          <button class="bulk-btn" id="bulkCleanTitlesBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+            </svg>
+            Clean Titles
+          </button>
+          <button class="bulk-btn" id="bulkPrReapplyBtn" style="display:none;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 4v6h6"/><path d="M23 20v-6h-6"/>
+              <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/>
+            </svg>
+            Re-apply Settings
+          </button>
+          <button class="bulk-btn danger" id="bulkDeleteBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="3 6 5 6 21 6" />
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+            </svg>
+            Delete
+          </button>
+        </div>
+        <button class="bulk-btn-close" id="clearSelectionBtn" title="Clear Selection">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Move Design Modal -->
+  <div id="moveModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Move Design</h3>
+        <button class="modal-close" id="closeMoveModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="move-item-display">
+          Moving: <span id="moveItemName"></span>
+        </div>
+
+        <div class="move-section">
+          <div class="move-section-header">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+            </svg>
+            <span>Target Workspace</span>
+          </div>
+          <div id="moveWorkspaceOptions" class="move-options-list">
+            <!-- Workspace options will be injected here -->
+          </div>
+        </div>
+
+        <div class="move-section" id="moveFolderSection">
+          <div class="move-section-header">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+            </svg>
+            <span>Target Folder (Current Workspace)</span>
+          </div>
+          <div id="moveFolderOptions" class="move-options-list">
+            <!-- Folder options will be injected here -->
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="cancelMoveBtn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Folder Modal (Quick prompt fallback) -->
+  <template id="newFolderTemplate">
+    <div class="new-folder-input-container">
+      <input type="text" id="newFolderName" placeholder="Folder Name..." class="form-input">
+      <div class="new-folder-actions">
+        <button class="btn btn-primary btn-sm" id="confirmNewFolder">Create</button>
+        <button class="btn btn-secondary btn-sm" id="cancelNewFolder">Cancel</button>
+      </div>
+    </div>
+  </template>
+
+  <!-- Mode Selection Modal -->
+  <div id="modeSelectionModal" class="modal hidden">
+    <div class="modal-content" style="max-width: 480px;">
+      <div class="modal-header">
+        <h3>Create New Workspace</h3>
+        <button class="modal-close" id="closeModeModal">&times;</button>
+      </div>
+      <div class="modal-body" style="padding: 20px;">
+        <div style="margin-bottom: 20px;">
+          <label style="display:block;margin-bottom:8px;font-weight:600;color:var(--text-primary);">Workspace
+            Name</label>
+          <input type="text" id="workspaceNameInput" placeholder="My New Workspace" class="form-input"
+            style="width: 100%; font-size: 16px;">
+        </div>
+        <label style="display:block;margin-bottom:12px;font-weight:600;color:var(--text-primary);">Select Project
+          Type</label>
+        <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+          <!-- Pixel Mode Card -->
+          <button id="modePixelBtn" class="mode-card">
+            <div class="mode-card-icon" style="background: linear-gradient(135deg, #7c3aed, #3b82f6);">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+                <rect x="3" y="3" width="7" height="7" />
+                <rect x="14" y="3" width="7" height="7" />
+                <rect x="14" y="14" width="7" height="7" />
+                <rect x="3" y="14" width="7" height="7" />
+              </svg>
+            </div>
+            <h4>🟦 Pixel Designer</h4>
+            <p>Grid-based color-by-number designs</p>
+          </button>
+          <!-- Vector Mode Card -->
+          <button id="modeVectorBtn" class="mode-card">
+            <div class="mode-card-icon" style="background: linear-gradient(135deg, #f97316, #ec4899);">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 3v18M3 12h18" stroke-dasharray="3 3" />
+                <circle cx="12" cy="12" r="4" />
+              </svg>
+            </div>
+            <h4>🔶 Vector CBN</h4>
+            <p>Smooth curves, stained glass & mandalas</p>
+          </button>
+          <!-- Nonogram Mode Card -->
+          <button id="modeNonogramBtn" class="mode-card">
+            <div class="mode-card-icon" style="background: linear-gradient(135deg, #10b981, #06b6d4);">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <rect x="7" y="7" width="4" height="4" fill="white" opacity="0.9" />
+                <rect x="13" y="7" width="4" height="4" fill="white" opacity="0.5" />
+                <rect x="7" y="13" width="4" height="4" fill="white" opacity="0.5" />
+                <rect x="13" y="13" width="4" height="4" fill="white" opacity="0.9" />
+              </svg>
+            </div>
+            <h4>🟩 Nonogram</h4>
+            <p>Picross logic puzzles for KDP books</p>
+          </button>
+          <!-- Chess Mode Card -->
+          <button id="modeChessBtn" class="mode-card">
+            <div class="mode-card-icon" style="background: linear-gradient(135deg, #b58863, #6b3f1a);">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                <!-- Mini chess board -->
+                <rect x="4" y="4" width="6" height="6" fill="white" opacity="0.9"/>
+                <rect x="10" y="4" width="6" height="6" fill="white" opacity="0.3"/>
+                <rect x="16" y="4" width="6" height="6" fill="white" opacity="0.9"/>
+                <rect x="22" y="4" width="6" height="6" fill="white" opacity="0.3"/>
+                <rect x="4" y="10" width="6" height="6" fill="white" opacity="0.3"/>
+                <rect x="10" y="10" width="6" height="6" fill="white" opacity="0.9"/>
+                <rect x="16" y="10" width="6" height="6" fill="white" opacity="0.3"/>
+                <rect x="22" y="10" width="6" height="6" fill="white" opacity="0.9"/>
+                <!-- Knight silhouette -->
+                <text x="9" y="26" font-size="14" fill="white" opacity="0.95">♞</text>
+              </svg>
+            </div>
+            <h4>♟ Chess Tactics</h4>
+            <p>Motif-based puzzle workbooks for KDP</p>
+          </button>
+          <!-- Pixel Reveal Mode Card -->
+          <button id="modePixelRevealBtn" class="mode-card">
+            <div class="mode-card-icon" style="background: linear-gradient(135deg, #f59e0b, #ef4444);">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <path d="M6.5 11.5l3-3" stroke-width="2" />
+                <path d="M11 17l3.5-3.5M14.5 17L11 13.5" stroke-width="1.6" />
+                <rect x="14.5" y="5.5" width="4" height="4" fill="white" opacity="0.95" />
+              </svg>
+            </div>
+            <h4>🔳 Pixel Reveal</h4>
+            <p>Symbol-shaded coloring pages (mono / duotone)</p>
+          </button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="cancelModeBtn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mode Card & Type Badge Styles -->
+  <style>
+    .mode-card {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 24px 16px;
+      border-radius: 12px;
+      border: 2px solid var(--border-color);
+      background: var(--bg-tertiary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+      color: var(--text-primary);
+      font-family: inherit;
+    }
+
+    .mode-card:hover {
+      border-color: var(--color-primary);
+      background: var(--bg-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    .mode-card-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mode-card h4 {
+      margin: 0;
+      font-size: var(--text-sm);
+      font-weight: 600;
+    }
+
+    .mode-card p {
+      margin: 0;
+      font-size: var(--text-xs);
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    /* Type badges on project cards */
+    .type-badge {
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      backdrop-filter: blur(8px);
+    }
+
+    .type-pixel {
+      background: rgba(59, 130, 246, 0.2);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+
+    .type-vector {
+      background: rgba(249, 115, 22, 0.2);
+      color: #fb923c;
+      border: 1px solid rgba(249, 115, 22, 0.3);
+    }
+
+    .type-nonogram {
+      background: rgba(16, 185, 129, 0.2);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .type-chess {
+      background: rgba(181, 136, 99, 0.2);
+      color: #d4a574;
+      border: 1px solid rgba(181, 136, 99, 0.3);
+    }
+
+    .project-thumbnail {
+      position: relative;
+    }
+
+    .move-item-display {
+      margin-bottom: 20px;
+      padding: 12px;
+      background: var(--bg-secondary);
+      border-radius: 8px;
+      font-weight: 600;
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+
+    .move-item-display span {
+      color: var(--color-primary);
+    }
+
+    .move-section {
+      margin-top: 16px;
+    }
+
+    .move-section-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .move-options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-height: 200px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .move-option {
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text-primary);
+      font-size: 14px;
+    }
+
+    .move-option:hover {
+      background: var(--bg-hover);
+      border-color: var(--color-primary);
+    }
+
+    .move-option.selected {
+      background: rgba(124, 58, 237, 0.1);
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+      font-weight: 600;
+    }
+
+    .move-option.selected::after {
+      content: "✓";
+      font-weight: 700;
+    }
+
+    /* Section Collapsing */
+    .section-chevron {
+      transition: transform 0.2s ease;
+      margin-right: -4px;
+      cursor: pointer;
+    }
+
+    .sidebar-section-header.collapsed .section-chevron {
+      transform: rotate(-90deg);
+    }
+
+    .folder-list {
+      overflow: hidden;
+      transition: max-height 0.3s ease, opacity 0.2s ease;
+      max-height: 1000px;
+      /* Large enough for any list */
+    }
+
+    .folder-list.collapsed {
+      max-height: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #folderSectionToggle {
+      cursor: pointer;
+      user-select: none;
+    }
+
+    #folderSectionToggle:hover {
+      background: var(--bg-hover);
+      border-radius: 6px;
+    }
+  </style>
+
+  <script type="module" src="src/js/main.js"></script>
+</body>
+
+</html>

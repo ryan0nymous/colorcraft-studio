@@ -1,0 +1,19 @@
+# Never commit
+.claude/
+CLAUDE.md
+.env*
+node_modules/
+dist/
+build/
+__pycache__/
+.pytest_cache/
+*.bak
+*.log
+.DS_Store
+Thumbs.db
+
+# Project
+_backup/
+*.db
+lichess_db_puzzle.csv
+test_write.txt

@@ -1,0 +1,500 @@
+/* ===========================================
+   Vector CBN Editor Styles
+   Reuses design-system.css variables.
+   =========================================== */
+
+/* --- Layout (mirrors editor.css structure) --- */
+.editor-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+.editor-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    height: 52px;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+    flex-shrink: 0;
+    z-index: 100;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.project-title {
+    font-size: var(--text-base);
+    font-weight: 600;
+    margin: 0;
+    color: var(--text-primary);
+}
+
+.divider-vertical {
+    width: 1px;
+    height: 24px;
+    background: var(--border-color);
+}
+
+/* Vector mode badge */
+.vector-mode-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 12px;
+    background: rgba(251, 146, 60, 0.15);
+    font-size: var(--text-xs);
+    font-weight: 500;
+}
+
+.vector-mode-badge .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #fb923c;
+    box-shadow: 0 0 6px rgba(251, 146, 60, 0.5);
+}
+
+.vector-mode-badge .status-text {
+    color: #fb923c;
+}
+
+/* --- Main Editor Layout --- */
+.editor-main {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+}
+
+/* --- Sidebars --- */
+.sidebar-left,
+.sidebar-right {
+    width: 280px;
+    min-width: 280px;
+    background: var(--bg-secondary);
+    border-right: 1px solid var(--border-color);
+    overflow-y: auto;
+    flex-shrink: 0;
+    transition: margin-left 0.3s ease, margin-right 0.3s ease, opacity 0.3s ease;
+}
+
+.sidebar-right {
+    border-right: none;
+    border-left: 1px solid var(--border-color);
+}
+
+.sidebar-left.collapsed {
+    margin-left: -280px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.sidebar-right.collapsed {
+    margin-right: -280px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.sidebar-section {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.sidebar-toggle {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 50;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    color: var(--text-secondary);
+    padding: 8px 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.sidebar-toggle:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+.sidebar-toggle-left {
+    left: 280px;
+}
+
+.sidebar-toggle-right {
+    right: 280px;
+}
+
+.sidebar-toggle.toggled svg {
+    transform: rotate(180deg);
+}
+
+/* --- Accordion --- */
+.accordion-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s ease;
+}
+
+.accordion-header:hover {
+    background: var(--bg-hover);
+}
+
+.accordion-header.collapsed .accordion-chevron {
+    transform: rotate(-90deg);
+}
+
+.accordion-chevron {
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+}
+
+.accordion-body {
+    padding: 0 16px 16px;
+    transition: all 0.2s ease;
+}
+
+.accordion-body.collapsed {
+    display: none;
+}
+
+.sidebar-title {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    margin: 0;
+    display: flex;
+    align-items: center;
+}
+
+/* --- SVG Canvas Area --- */
+.canvas-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: auto;
+    background: var(--bg-primary);
+    position: relative;
+
+    /* Subtle grid background */
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+.canvas-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+.vector-canvas {
+    height: calc(100vh - 120px);
+    width: auto;
+    border-radius: 4px;
+    box-shadow:
+        0 4px 24px rgba(0, 0, 0, 0.3),
+        0 0 0 1px rgba(255, 255, 255, 0.05);
+    transform-origin: center center;
+    transition: transform 0.15s ease;
+    background: white;
+}
+
+/* --- Vector Region Styles --- */
+.vector-region {
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+}
+
+.vector-region:hover {
+    opacity: 0.85;
+    filter: brightness(1.1);
+}
+
+.vector-region.selected {
+    stroke: #7c3aed !important;
+    stroke-width: 4 !important;
+    filter: drop-shadow(0 0 4px rgba(124, 58, 237, 0.5));
+}
+
+.region-label {
+    pointer-events: none;
+    font-family: 'Inter', sans-serif;
+}
+
+/* --- Layer Editor --- */
+.ring-layer-list {
+    max-height: 400px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-bottom: 4px;
+}
+
+.ring-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 8px;
+    background: var(--bg-tertiary);
+    border-radius: 6px 6px 0 0;
+    border: 1px solid var(--border-color);
+    border-bottom: none;
+    font-size: var(--text-xs);
+}
+
+.ring-row-label {
+    font-weight: 700;
+    color: var(--text-secondary);
+    min-width: 16px;
+    text-align: center;
+    flex-shrink: 0;
+    font-size: 10px;
+}
+
+.ring-row select,
+.layer-controls select {
+    flex: 1;
+    min-width: 0;
+    font-size: 11px;
+    padding: 2px 4px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    color: var(--text-primary);
+}
+
+.ring-row select option,
+.layer-controls select option {
+    background: #fff;
+    color: #111;
+}
+
+.ring-delete {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 2px 4px;
+    border-radius: 3px;
+    font-size: 11px;
+    line-height: 1;
+}
+
+.ring-delete:hover {
+    background: var(--bg-hover);
+    color: var(--color-danger);
+}
+
+.layer-controls {
+    padding: 4px 8px 6px;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-top: none;
+    border-radius: 0 0 6px 6px;
+    margin-bottom: 4px;
+}
+
+.layer-control-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-top: 3px;
+}
+
+.layer-control-row label {
+    min-width: 42px;
+    font-weight: 500;
+    flex-shrink: 0;
+}
+
+.layer-control-row input[type="range"] {
+    flex: 1;
+    min-width: 0;
+    height: 4px;
+}
+
+.layer-control-row select {
+    width: 52px;
+    flex: 0 0 auto;
+}
+
+.layer-val {
+    min-width: 28px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-size: 10px;
+}
+
+/* --- Floating Controls --- */
+.floating-controls {
+    position: absolute;
+    bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 4px 8px;
+    z-index: 50;
+}
+
+.floating-controls-left {
+    left: 16px;
+}
+
+.zoom-level {
+    font-size: var(--text-xs);
+    font-weight: 500;
+    min-width: 40px;
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+/* --- Palette --- */
+.palette-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.color-palette {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.color-swatch {
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+    cursor: pointer;
+    position: relative;
+    border: 2px solid transparent;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.color-swatch:hover {
+    transform: scale(1.1);
+    border-color: var(--text-secondary);
+}
+
+.color-swatch.active {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.3);
+    transform: scale(1.1);
+}
+
+.swatch-fill {
+    position: absolute;
+    inset: 0;
+    border-radius: 4px;
+}
+
+.swatch-label {
+    position: relative;
+    z-index: 1;
+    font-size: 10px;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+/* --- Upload Area --- */
+.upload-area {
+    border: 2px dashed var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    color: var(--text-secondary);
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.upload-area:hover {
+    border-color: var(--color-primary);
+    background: rgba(124, 58, 237, 0.05);
+}
+
+.upload-area p {
+    margin: 8px 0 0;
+    font-size: var(--text-xs);
+}
+
+/* --- Form Elements (reuse from components.css where possible) --- */
+.form-group {
+    margin-bottom: 12px;
+}
+
+.form-label {
+    display: block;
+    font-size: var(--text-xs);
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+}
+
+.form-hint {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+}
+
+.btn-link {
+    background: none;
+    border: none;
+    color: var(--color-primary);
+    cursor: pointer;
+    font-size: inherit;
+    text-decoration: underline;
+    padding: 0;
+}
+
+.btn-icon {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    transition: all 0.15s ease;
+}
+
+.btn-icon:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
